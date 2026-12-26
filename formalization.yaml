@@ -79,7 +79,7 @@ automation:
         Discovered the 3-coloring weighted functional J(X_T) = 3 * 2^(|V|-1) + sum_v 2^deg(v) for all
         trees and proved unique dyadic extremality of double-star degree sequences.
   spend_usd: "subscription-based"
-  notes: "Directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704)."
+  notes: "Directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704). Archived on Zenodo at https://doi.org/10.5281/zenodo.25647896 (Concept DOI 10.5281/zenodo.25647895)."
 
 fidelity:
   divergences: "Uses the exact chromaticSymmetricCoeff monomial-coefficient representation of FormalConjectures/Arxiv/2609.13464/StanleyTreeConjecture.lean."
