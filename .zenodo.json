@@ -1,0 +1,27 @@
+{
+  "title": "Stanley's Chromatic Symmetric Function Conjecture for All Trees of Diameter at Most 3 (IsDoubleStar)",
+  "upload_type": "software",
+  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) proving that any finite tree T_1 of diameter at most 3 (a double-star S_{a,b}) is uniquely determined up to graph isomorphism among all finite trees T_2 by its chromatic symmetric function coefficients chromaticSymmetricCoeff, via the exact 3-coloring exponential degree-moment identity J(X_T) = 3 * 2^(|V| - 1) + sum_{v in V} 2^deg(v).</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Stanley tree conjecture",
+    "chromatic symmetric function",
+    "double-star trees",
+    "graph isomorphism"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/patators-commits/stanley-tree-chromatic-double-stars",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

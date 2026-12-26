@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Stanley's Chromatic Symmetric Function Conjecture for Trees of Diameter at Most 3"
+  description: >-
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide)
+    proving Stanley's 1995 chromatic symmetric function isomorphism conjecture for all trees of
+    diameter at most 3 (double-stars IsDoubleStar) against arbitrary finite trees T_2, using the
+    chromaticSymmetricCoeff formulation of Google DeepMind's FormalConjectures
+    (Arxiv/2609.13464/StanleyTreeConjecture.lean). Although 2-coloring profiles fail to separate
+    double-stars from higher-diameter trees (e.g. S_{2,2} and P_6 share bipartition (3, 3)), we
+    prove that a weighted 3-coloring functional J recovers the exact exponential degree moment
+    3 * 2^(|V| - 1) + sum_v 2^deg(v) on every finite tree, whose strict dyadic convexity uniquely
+    forces the double-star degree multiset and graph isomorphism.
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C05", "05C15", "05E05"]
+
+sources:
+  - title: "A Symmetric Function Generalization of the Chromatic Polynomial of a Graph"
+    authors:
+      - "Richard P. Stanley"
+    id: "https://doi.org/10.1006/aima.1995.1020"
+    type: "paper"
+    location: "Advances in Mathematics, Vol. 111, No. 1, pp. 166-194, 1995"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "Proves the diameter <= 3 (double-star) case of Stanley's tree reconstruction problem against arbitrary finite trees."
+  - title: "On Distinguishing Trees by Their Chromatic Symmetric Functions"
+    authors:
+      - "Jeremy L. Martin"
+      - "Matthew Morin"
+      - "Jennifer D. Wagner"
+    id: "https://doi.org/10.1016/j.jcta.2007.05.008"
+    type: "paper"
+    location: "Journal of Combinatorial Theory, Series A, Vol. 115, No. 2, pp. 237-253, 2008"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Background on distinguishing classes of trees via chromatic symmetric invariants."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete sorry-free formalization of stanley_tree_conjecture_for_double_stars against arbitrary
+    finite trees T_2 using zero sorry, zero native_decide, and only standard Lean axioms
+    [propext, Classical.choice, Quot.sound].
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5.5"
+        - "gemini-4-neon"
+        - "gemini-4-carbon"
+      framework: "Voroshilov Matboy 2.1 (Clean-Room Sol + AST Wire + Paradox & Mutation Verification Gate)"
+      tool_setup: >-
+        Exhaustive tree chromatic-collision falsification (81,136 trees up to n = 17) paired with
+        Lean 4.37.1 + Mathlib v4.37.1 formalization, 5/5 vacuity probes, and 100% semantic mutation kill rate.
+      cost:
+        wall_time: "2 hours"
+        spend_usd: "subscription-based"
+        hardware: "Windows 32 GB verification workstation"
+      prompting_notes: >-
+        Discovered the 3-coloring weighted functional J(X_T) = 3 * 2^(|V|-1) + sum_v 2^deg(v) for all
+        trees and proved unique dyadic extremality of double-star degree sequences.
+  spend_usd: "subscription-based"
+  notes: "Directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704)."
+
+fidelity:
+  divergences: "Uses the exact chromaticSymmetricCoeff monomial-coefficient representation of FormalConjectures/Arxiv/2609.13464/StanleyTreeConjecture.lean."
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Verified via Clean-Room Sol entry audit, exact frozen-signature check, 5/5 vacuity probes, and 5/5 semantic mutation crash-test."
+
+alignment:
+  namespace: ""
+  statements:
+    - source: "Stanley's Chromatic Symmetric Function Conjecture for diameter <= 3 trees (double-stars)"
+      lean: "stanley_tree_conjecture_for_double_stars"
+      module: "Solution"
+      status: "proved"
+      note: "Proves Nonempty (T_1 ≃g T_2) for any finite trees T_1, T_2 with IsDoubleStar T_1 and equal chromaticSymmetricCoeff."
+
+acknowledgements: "Lean 4 (v4.37.1), Mathlib4, Google DeepMind FormalConjectures, leanprover/comparator, and the Palomar Registry maintainers."
