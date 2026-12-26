@@ -4,10 +4,7 @@
   "theorem_names": [
     "stanley_tree_conjecture_for_double_stars"
   ],
-  "definition_names": [
-    "chromaticSymmetricCoeff",
-    "IsDoubleStar"
-  ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Quot.sound",
